@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
-id: 999c3350-9e07-44c7-affe-d4e572dcea12
+id: 3c3bca9c-4e3d-411d-b888-2e30ccd8f626
 management:
-  docChecksum: bccbbefdbd8a6afb3ed7b0b9a4d79971
+  docChecksum: 28c75d2b928418502cf6095852916fe7
   docVersion: 0.1.0
   speakeasyVersion: 1.788.1
   generationVersion: 2.915.1
-  releaseVersion: 0.0.111
-  configChecksum: 467fab54e7b9c1e45fa63f8286ff4cf1
+  releaseVersion: 0.0.112
+  configChecksum: 192c23d4a4e4da2f5dd2330cbd70a054
   repoURL: https://github.com/dalmia/calibrate-cli
   installationURL: https://github.com/dalmia/calibrate-cli
 persistentEdits:
-  generation_id: 46ebfadc-470b-4d01-a34d-852769f890fe
-  pristine_commit_hash: 416d03e34a86866401f05b3df6f6ec11453a5c59
-  pristine_tree_hash: 28cf5f67483c3e61ab167a4e72e6a9bf99c99c29
+  generation_id: 88ee7f06-ecac-4647-9536-d3b614c17a70
+  pristine_commit_hash: a16abe5ebd2b744603f75314da60fba0fdbfa1da
+  pristine_tree_hash: 919a5c7401a00f3d3c83eb93c5cca289bf846631
 features:
   cli:
     additionalProperties: 0.0.0
@@ -139,8 +139,8 @@ trackedFiles:
     pristine_git_object: 04fb377740f72cef7f46d836ff2928c6a632926f
   internal/cli/annotationtasks/additems.go:
     id: 1eec5f12caee
-    last_write_checksum: sha1:af864cc1af7fc14695317e813d21ef3be554a258
-    pristine_git_object: eb4112fa8d074c6370152ac7203597b821e7581e
+    last_write_checksum: sha1:d369f0b9c9a2b62b94eebbdc1f04b70c5b38d9d2
+    pristine_git_object: 33301922e76c9ede2c71530ad3fdcc327a7c2d12
   internal/cli/annotationtasks/create.go:
     id: 73f8eec4084f
     last_write_checksum: sha1:afd4224fbed4fe6dbb48b2c6676577a3eb569548
@@ -303,8 +303,8 @@ trackedFiles:
     pristine_git_object: cf2de46994314496179e64ec9a1da7f9d9ff4a01
   internal/cli/version.go:
     id: 7b0665492f72
-    last_write_checksum: sha1:8742763cce0d23fc1f68df22eb45b53f793342ad
-    pristine_git_object: cbd1810ccd1661261550da6fb81def935b66e4dc
+    last_write_checksum: sha1:822ae5cd5a21af18ace6dba889e187dcf833a820
+    pristine_git_object: 82fd7fd440c10129f39286b83c803072e37de011
   internal/cli/whoami.go:
     id: c1787f2298ec
     last_write_checksum: sha1:58afb45d777f297af4a64acf26a57c46e1b556db
@@ -519,12 +519,12 @@ trackedFiles:
     pristine_git_object: 40da100bbd43008d23483d24e6dc63bb10911317
   internal/sdk/models/components/bulkcreateitemsresponse.go:
     id: 5bbab65238f5
-    last_write_checksum: sha1:0e0e3a5552416d2b97d00a984ebd74d4b6e0f06a
-    pristine_git_object: f4d94046cae7d52416a597fa5af79a3dfd35171c
+    last_write_checksum: sha1:86ba61d571280f2cb38d2df77ad4d4af97724555
+    pristine_git_object: 981c9ec36da8fb02e46dcc9b265cb62aef475560
   internal/sdk/models/components/bulkitemsrequest.go:
     id: 0ea4cb1b7de9
-    last_write_checksum: sha1:bfe2346f82b8ad311dece454a6ef32a7e5fad42a
-    pristine_git_object: 14010a8e2a39041fa2f8c8d0536f4abdd20b55eb
+    last_write_checksum: sha1:5b854b18fd8678edf6fac107cec3bb71f25e19f1
+    pristine_git_object: 7ab6980ecfac61d7c3ed2ae77b2941df64c3aaac
   internal/sdk/models/components/bulktestitem.go:
     id: 7d8cd92e7356
     last_write_checksum: sha1:1b5da302bf77a7753c922045b39726adc6dd1e91
@@ -1231,8 +1231,8 @@ trackedFiles:
     pristine_git_object: 159a87ec97aba99e4edd132f69652e123434303e
   internal/usage/schema.go:
     id: 0f40f4612437
-    last_write_checksum: sha1:c592a77fdd00e347f12c23fc6abde1a776dbc5db
-    pristine_git_object: 6431e29957affcb0b9b4cabc12db75d61322a83d
+    last_write_checksum: sha1:fe99e51eb5a78d6f0b7acf7b2fcf8e473ec80ab8
+    pristine_git_object: ee3050f1a89cd6530137bfbdd45ccbdf057c300e
   scripts/install.ps1:
     id: fee0853709e9
     last_write_checksum: sha1:d8884365d7cfb218aac394e16a7d214a6f56b585
@@ -1646,7 +1646,7 @@ examples:
         path:
           task_uuid: "f47ac10b-58cc-4372-a567-0e02b2c3d479"
       requestBody:
-        application/json: {"items": [], "annotator_id": "f47ac10b-58cc-4372-a567-0e02b2c3d479"}
+        application/json: {"items": [{"payload": {"name": "<value>"}, "annotations": {"f47ac10b-58cc-4372-a567-0e02b2c3d479": {"reasoning": "meets the bar", "value": true}}, "evaluator_results": {"f47ac10b-58cc-4372-a567-0e02b2c3d479": {"reasoning": "meets the bar", "value": true, "version_number": 2}}}], "trace_ids": ["f47ac10b-58cc-4372-a567-0e02b2c3d479"], "annotator_id": "f47ac10b-58cc-4372-a567-0e02b2c3d479"}
       responses:
         "200":
           application/json: {"item_ids": ["f47ac10b-58cc-4372-a567-0e02b2c3d479"], "count": 743926}

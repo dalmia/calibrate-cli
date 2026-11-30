@@ -13,18 +13,19 @@ calibrate annotation-tasks add-items [flags]
 ### Examples
 
 ```
-  calibrate annotation-tasks add-items --task-uuid f47ac10b-58cc-4372-a567-0e02b2c3d479 --items '[]'
+  calibrate annotation-tasks add-items --task-uuid f47ac10b-58cc-4372-a567-0e02b2c3d479
 ```
 
 ### Options
 
 ```
-  -a, --annotator-id string   Annotator these initial annotations belong to. Required when any item carries annotations
-      --body string           Request body as JSON (alternative to individual flags). Can also be provided via stdin.
-  -h, --help                  help for add-items
-  -i, --items string          Items to insert. Insertion order is preserved [required]
-  -t, --task-uuid string      Annotation task to act on [required]
-  -x, --x-api-key string      string value
+  -a, --annotator-id trace_ids   Annotator these initial annotations belong to. Required when any item carries annotations. Not allowed with trace_ids
+      --body string              Request body as JSON (alternative to individual flags). Can also be provided via stdin.
+  -h, --help                     help for add-items
+  -i, --items trace_ids          Items to insert. Insertion order is preserved. Send this or trace_ids, not both
+      --task-uuid string         Annotation task to act on [required]
+      --trace-ids llm            IDs of the traces to add, one item per trace. An llm task takes traces from conversation agents and an `llm-general` task takes traces from basic agents. Send this or `items`, not both
+  -x, --x-api-key string         string value
 ```
 
 ### Options inherited from parent commands

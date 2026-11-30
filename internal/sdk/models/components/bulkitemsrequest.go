@@ -4,20 +4,41 @@ package components
 
 import (
 	"github.com/dalmia/calibrate-cli/internal/sdk/optionalnullable"
+	"github.com/dalmia/calibrate-cli/internal/sdk/sdkinternal/utils"
 )
 
 type BulkItemsRequest struct {
-	// Items to insert. Insertion order is preserved
-	Items []AnnotationItemPayload `json:"items"`
-	// Annotator these initial annotations belong to. Required when any item carries annotations
+	// Items to insert. Insertion order is preserved. Send this or `trace_ids`, not both
+	Items optionalnullable.OptionalNullable[[]AnnotationItemPayload] `json:"items,omitzero"`
+	// IDs of the traces to add, one item per trace. An `llm` task takes traces from conversation agents and an `llm-general` task takes traces from basic agents. Send this or `items`, not both
+	TraceIds optionalnullable.OptionalNullable[[]string] `json:"trace_ids,omitzero"`
+	// Annotator these initial annotations belong to. Required when any item carries annotations. Not allowed with `trace_ids`
 	AnnotatorID optionalnullable.OptionalNullable[string] `json:"annotator_id,omitzero"`
 }
 
-func (b *BulkItemsRequest) GetItems() []AnnotationItemPayload {
+func (b BulkItemsRequest) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(b, "", false)
+}
+
+func (b *BulkItemsRequest) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &b, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (b *BulkItemsRequest) GetItems() optionalnullable.OptionalNullable[[]AnnotationItemPayload] {
 	if b == nil {
-		return []AnnotationItemPayload{}
+		return nil
 	}
 	return b.Items
+}
+
+func (b *BulkItemsRequest) GetTraceIds() optionalnullable.OptionalNullable[[]string] {
+	if b == nil {
+		return nil
+	}
+	return b.TraceIds
 }
 
 func (b *BulkItemsRequest) GetAnnotatorID() optionalnullable.OptionalNullable[string] {

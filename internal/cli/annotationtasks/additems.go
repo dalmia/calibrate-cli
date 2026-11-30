@@ -15,10 +15,11 @@ import (
 )
 
 var addItemsCmdMeta = []flagutil.FlagMeta{
-	{FlagName: "task-uuid", Shorthand: "t", FieldPath: "TaskUUID", Kind: flagutil.FlagKindString, Required: true, Description: "Annotation task to act on [required]"},
+	{FlagName: "task-uuid", FieldPath: "TaskUUID", Kind: flagutil.FlagKindString, Required: true, Description: "Annotation task to act on [required]"},
 	{FlagName: "x-api-key", Shorthand: "x", FieldPath: "XAPIKey", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `header:"style=simple,explode=false,name=X-API-Key"`, Description: "string value"},
-	{FlagName: "items", Shorthand: "i", FieldPath: "Body.Items", Kind: flagutil.FlagKindJSON, Required: true, Annotations: `json:"items"`, Description: "Items to insert. Insertion order is preserved [required]"},
-	{FlagName: "annotator-id", Shorthand: "a", FieldPath: "Body.AnnotatorID", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"annotator_id,omitempty"`, Description: "Annotator these initial annotations belong to. Required when any item carries annotations"},
+	{FlagName: "items", Shorthand: "i", FieldPath: "Body.Items", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"items,omitempty"`, Description: "Items to insert. Insertion order is preserved. Send this or `trace_ids`, not both"},
+	{FlagName: "trace-ids", FieldPath: "Body.TraceIds", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"trace_ids,omitempty"`, Description: "IDs of the traces to add, one item per trace. An `llm` task takes traces from conversation agents and an `llm-general` task takes traces from basic agents. Send this or `items`, not both"},
+	{FlagName: "annotator-id", Shorthand: "a", FieldPath: "Body.AnnotatorID", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `json:"annotator_id,omitempty"`, Description: "Annotator these initial annotations belong to. Required when any item carries annotations. Not allowed with `trace_ids`"},
 }
 
 // initAddItemsCmd initializes the add-items command.
@@ -27,7 +28,7 @@ func initAddItemsCmd(parent *cobra.Command) error {
 		Use:     "add-items",
 		Short:   "Bulk create items",
 		Long:    "Bulk-create annotation items in a task, optionally seeding human annotations",
-		Example: "  calibrate annotation-tasks add-items --task-uuid f47ac10b-58cc-4372-a567-0e02b2c3d479 --items '[]'",
+		Example: "  calibrate annotation-tasks add-items --task-uuid f47ac10b-58cc-4372-a567-0e02b2c3d479",
 		RunE:    runAddItemsCmd,
 		Aliases: []string{"ai"},
 	}

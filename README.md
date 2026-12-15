@@ -35,3 +35,7 @@ export CALIBRATE_SERVER_URL=https://calibrate.my-company.internal
 - `calibrate --help` — all commands
 - `calibrate explore` — interactive command browser
 - [`docs/`](docs/) — per-command reference (auto-generated; may change on release)
+
+## License
+
+This project is licensed under the [GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0). See [LICENSE](LICENSE).

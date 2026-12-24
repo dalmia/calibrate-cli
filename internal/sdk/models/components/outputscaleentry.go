@@ -15,7 +15,7 @@ type OutputScaleEntry struct {
 	Name string `json:"name"`
 	// Rubric text for this row, added to the judge prompt. Omit to leave this row undescribed
 	Description optionalnullable.OptionalNullable[string] `json:"description,omitzero"`
-	// Color to show for this row. Omit for the default
+	// Color to show for this row, one of `red`, `amber`, `green`, `blue`, `purple`, `pink` or `grey`. Omit for the default
 	Color optionalnullable.OptionalNullable[string] `json:"color,omitzero"`
 }
 

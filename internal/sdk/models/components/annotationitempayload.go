@@ -12,7 +12,7 @@ type AnnotationItemPayload struct {
 	Payload ItemPayload `json:"payload"`
 	// Key-value pairs stored with the item and shown beside it on the labelling form. Omit if you have none
 	Metadata optionalnullable.OptionalNullable[[]ItemMetadataEntry] `json:"metadata,omitzero"`
-	// Human annotations to seed, keyed by evaluator ID. Each evaluator ID must be linked to the task. Put the judgement in `value`, a bool for binary or a number for rating, with optional `reasoning`. Requires `annotator_id`
+	// Human annotations to seed, keyed by evaluator ID. Each evaluator ID must be linked to the task. Put the judgement in `value`, a bool for binary or one of the scale's numbers for rating, with optional `reasoning`. Requires `annotator_id`
 	Annotations optionalnullable.OptionalNullable[map[string]any] `json:"annotations,omitzero"`
 	// Evaluator scores to record, keyed by evaluator ID. Each evaluator ID must be linked to the task. Put the score in `value`, a bool for binary or a number within the scale for rating, with optional `reasoning` and `version_number`. Omit `version_number` to record against the evaluator's live version. An item recording a tool call takes only tool-call evaluators, and every other item takes any evaluator that is not a tool-call evaluator
 	EvaluatorResults optionalnullable.OptionalNullable[map[string]any] `json:"evaluator_results,omitzero"`

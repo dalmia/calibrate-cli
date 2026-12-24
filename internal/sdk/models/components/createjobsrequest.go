@@ -9,7 +9,6 @@ import (
 	"github.com/dalmia/calibrate-cli/internal/sdk/sdkinternal/utils"
 )
 
-// ReasoningMode - How the labelling form treats the reasoning box on each judgement. `optional` shows it, `required` shows it and asks the annotator to fill it in, `hidden` leaves it out
 type ReasoningMode string
 
 const (
@@ -79,12 +78,12 @@ type CreateJobsRequest struct {
 	Q optionalnullable.OptionalNullable[string] `json:"q,omitzero"`
 	// Subset of the task's linked evaluators to show in these jobs. Must be a subset of the current links, an empty list gives a 400. Applies to every annotator's job. Omit (`None`) to snapshot every linked evaluator
 	EvaluatorIds optionalnullable.OptionalNullable[[]string] `json:"evaluator_ids,omitzero"`
-	// When `true`, the labelling form lets the annotator leave a comment on each item
-	CommentsEnabled *bool `default:"true" json:"comments_enabled"`
-	// When `true`, the labelling form shows the score beside the name of each option on rating evaluators. `false` shows the name only
-	ShowRatingScores *bool `default:"true" json:"show_rating_scores"`
-	// How the labelling form treats the reasoning box on each judgement. `optional` shows it, `required` shows it and asks the annotator to fill it in, `hidden` leaves it out
-	ReasoningMode *ReasoningMode `default:"optional" json:"reasoning_mode"`
+	// When `true`, the labelling form lets the annotator leave a comment on each item. Omit to use the workspace's default
+	CommentsEnabled optionalnullable.OptionalNullable[bool] `json:"comments_enabled,omitzero"`
+	// When `true`, the labelling form shows the score beside the name of each option on rating evaluators. `false` shows the name only. Omit to use the workspace's default
+	ShowRatingScores optionalnullable.OptionalNullable[bool] `json:"show_rating_scores,omitzero"`
+	// How the labelling form treats the reasoning box on each judgement. `optional` shows it, `required` shows it and asks the annotator to fill it in, `hidden` leaves it out. Omit to use the workspace's default
+	ReasoningMode optionalnullable.OptionalNullable[ReasoningMode] `json:"reasoning_mode,omitzero"`
 	// Map of evaluator ID to how the labelling form treats the reasoning box for that evaluator, with the same values as `reasoning_mode`. Every ID must be an evaluator on these jobs, otherwise you get a 400. An evaluator left out uses `reasoning_mode`
 	EvaluatorReasoningModes optionalnullable.OptionalNullable[map[string]EvaluatorReasoningModes] `json:"evaluator_reasoning_modes,omitzero"`
 }
@@ -135,21 +134,21 @@ func (c *CreateJobsRequest) GetEvaluatorIds() optionalnullable.OptionalNullable[
 	return c.EvaluatorIds
 }
 
-func (c *CreateJobsRequest) GetCommentsEnabled() *bool {
+func (c *CreateJobsRequest) GetCommentsEnabled() optionalnullable.OptionalNullable[bool] {
 	if c == nil {
 		return nil
 	}
 	return c.CommentsEnabled
 }
 
-func (c *CreateJobsRequest) GetShowRatingScores() *bool {
+func (c *CreateJobsRequest) GetShowRatingScores() optionalnullable.OptionalNullable[bool] {
 	if c == nil {
 		return nil
 	}
 	return c.ShowRatingScores
 }
 
-func (c *CreateJobsRequest) GetReasoningMode() *ReasoningMode {
+func (c *CreateJobsRequest) GetReasoningMode() optionalnullable.OptionalNullable[ReasoningMode] {
 	if c == nil {
 		return nil
 	}

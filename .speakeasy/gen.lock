@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
-id: af333479-8f86-4067-bd51-f1898a3d6690
+id: 649c48b7-9fea-4b3c-95e4-a48046dfb0cb
 management:
-  docChecksum: faa5e9715f77508347e3f5e2ca41af5b
+  docChecksum: 9e21e63a9cccfc5255a1a1a04aea35c2
   docVersion: 0.1.0
   speakeasyVersion: 1.788.1
   generationVersion: 2.915.1
-  releaseVersion: 0.0.113
-  configChecksum: 69d6d2a6c0cf4f4344dafd9426e20e0a
+  releaseVersion: 0.0.114
+  configChecksum: b587def3f7aabde1f9666fa4e350dacb
   repoURL: https://github.com/dalmia/calibrate-cli
   installationURL: https://github.com/dalmia/calibrate-cli
 persistentEdits:
-  generation_id: 655b3407-30d3-4bca-a72e-b9f12d88f6dc
-  pristine_commit_hash: 75442c3ce78a463375423965014fe77334018610
-  pristine_tree_hash: 931aae23535a12a4a78727a50664a8ef7b1fcfb3
+  generation_id: 508223e0-8cea-4a08-b96a-b48e0d3fb523
+  pristine_commit_hash: 804c79ec8ffd044eee7500fd40ba00843de614d8
+  pristine_tree_hash: 24bf0df1b683ae2f4e2c9786591c6384b94db0df
 features:
   cli:
     additionalProperties: 0.0.0
@@ -151,8 +151,8 @@ trackedFiles:
     pristine_git_object: 80f5bb1f5b4c2983dbd1e8bb2e3628cb489c4d50
   internal/cli/annotationtasks/createlabellingjobs.go:
     id: 3134b50d055c
-    last_write_checksum: sha1:ee9f2022f82b26c0e13e84b2420c7cef44235a82
-    pristine_git_object: 897e4e996cf090586aca819f0157220f8ea420db
+    last_write_checksum: sha1:cb63665e47a6414391f5b9042e64b5b69856e003
+    pristine_git_object: 846364b1c78764a1c7b54a45517efe83bb9ded22
   internal/cli/annotationtasks/get.go:
     id: 046287296d55
     last_write_checksum: sha1:3ea2d12d81477d83ec34ffedbe44895ebaa1d254
@@ -303,8 +303,8 @@ trackedFiles:
     pristine_git_object: cf2de46994314496179e64ec9a1da7f9d9ff4a01
   internal/cli/version.go:
     id: 7b0665492f72
-    last_write_checksum: sha1:6843a89306a214a73dd73647f2e96f85cbb242a8
-    pristine_git_object: 4116f40fd1933d52db608c4404b2a20c39c0e47c
+    last_write_checksum: sha1:c2dabc757b21cd96c539a6c0b6da6b8154bd11da
+    pristine_git_object: 4019ffaccba1ef4fe33373d3310c7b0bc12c4d76
   internal/cli/whoami.go:
     id: c1787f2298ec
     last_write_checksum: sha1:58afb45d777f297af4a64acf26a57c46e1b556db
@@ -455,8 +455,8 @@ trackedFiles:
     pristine_git_object: 6b04342bba7987e8d42bdff413cd92b32fce68aa
   internal/sdk/models/components/annotationitempayload.go:
     id: aae92e2a8aa2
-    last_write_checksum: sha1:1650a4dd2f541d96449fea0672b264a8845fb372
-    pristine_git_object: 9cbc6b7709dd9a3ce5830e209ad064a95e63f36f
+    last_write_checksum: sha1:0c4bd2467ed80666db39db0462afeb226b22fa5a
+    pristine_git_object: b25e2a520631f5d70d05788a93b6ed40ac3e0f50
   internal/sdk/models/components/annotationtaskcreate.go:
     id: 12b646559358
     last_write_checksum: sha1:cf220cf14f3ca74e651e392f47e83abc1cee6a21
@@ -555,8 +555,8 @@ trackedFiles:
     pristine_git_object: 0b161b9fe5a2afd8429c12d22aa51f5cc39f3d51
   internal/sdk/models/components/createjobsrequest.go:
     id: 7f00ca8b6468
-    last_write_checksum: sha1:4d908152fddb939034f9fbd8aaa9a51ae4bd7df9
-    pristine_git_object: 1951ce4ee657e63b4ae864338741d3f030502a68
+    last_write_checksum: sha1:284356f804402b7f3b068e86b2982887d33d94b3
+    pristine_git_object: 1b3d1bf5c49c227c917b659437976e4b74e8f3f1
   internal/sdk/models/components/createjobsresponse.go:
     id: 57bc79fb8d3c
     last_write_checksum: sha1:356449af5bee685ebae44519382c72ffe2ee1490
@@ -1231,8 +1231,8 @@ trackedFiles:
     pristine_git_object: 159a87ec97aba99e4edd132f69652e123434303e
   internal/usage/schema.go:
     id: 0f40f4612437
-    last_write_checksum: sha1:68dcd6bb0839bfb54f7b449d7871efe98db9f3d7
-    pristine_git_object: 753a783fdf7853e3d4d338a0a38485ed3839e84d
+    last_write_checksum: sha1:713601ae4482c9747c2a510691210d59064384ee
+    pristine_git_object: 995e165fa514a99a5790c57fc6afbbad4476f47e
   scripts/install.ps1:
     id: fee0853709e9
     last_write_checksum: sha1:d8884365d7cfb218aac394e16a7d214a6f56b585
@@ -1670,7 +1670,7 @@ examples:
         path:
           task_uuid: "f47ac10b-58cc-4372-a567-0e02b2c3d479"
       requestBody:
-        application/json: {"annotator_ids": ["f47ac10b-58cc-4372-a567-0e02b2c3d479"], "select_all": false, "evaluator_ids": ["f47ac10b-58cc-4372-a567-0e02b2c3d479"], "comments_enabled": true, "show_rating_scores": true, "reasoning_mode": "optional", "evaluator_reasoning_modes": {"f47ac10b-58cc-4372-a567-0e02b2c3d479": "required"}}
+        application/json: {"annotator_ids": ["f47ac10b-58cc-4372-a567-0e02b2c3d479"], "select_all": false, "evaluator_ids": ["f47ac10b-58cc-4372-a567-0e02b2c3d479"], "evaluator_reasoning_modes": {"f47ac10b-58cc-4372-a567-0e02b2c3d479": "required"}}
       responses:
         "200":
           application/json: {"jobs": [], "count": 51291}

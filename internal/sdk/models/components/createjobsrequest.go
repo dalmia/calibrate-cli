@@ -81,6 +81,8 @@ type CreateJobsRequest struct {
 	EvaluatorIds optionalnullable.OptionalNullable[[]string] `json:"evaluator_ids,omitzero"`
 	// When `true`, the labelling form lets the annotator leave a comment on each item
 	CommentsEnabled *bool `default:"true" json:"comments_enabled"`
+	// When `true`, the labelling form shows the score beside the name of each option on rating evaluators. `false` shows the name only
+	ShowRatingScores *bool `default:"true" json:"show_rating_scores"`
 	// How the labelling form treats the reasoning box on each judgement. `optional` shows it, `required` shows it and asks the annotator to fill it in, `hidden` leaves it out
 	ReasoningMode *ReasoningMode `default:"optional" json:"reasoning_mode"`
 	// Map of evaluator ID to how the labelling form treats the reasoning box for that evaluator, with the same values as `reasoning_mode`. Every ID must be an evaluator on these jobs, otherwise you get a 400. An evaluator left out uses `reasoning_mode`
@@ -138,6 +140,13 @@ func (c *CreateJobsRequest) GetCommentsEnabled() *bool {
 		return nil
 	}
 	return c.CommentsEnabled
+}
+
+func (c *CreateJobsRequest) GetShowRatingScores() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.ShowRatingScores
 }
 
 func (c *CreateJobsRequest) GetReasoningMode() *ReasoningMode {

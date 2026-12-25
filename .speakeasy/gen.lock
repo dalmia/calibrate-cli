@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
-id: 5b32eede-72c5-4c28-b059-12991558f0b3
+id: b47845bb-21b4-493a-b7c1-eb0f4dab7965
 management:
-  docChecksum: 24fb0293a0cdfcf51527ce7f8df5c2de
+  docChecksum: 208a30e53deccec8adcb94c78d56760f
   docVersion: 0.1.0
   speakeasyVersion: 1.788.1
   generationVersion: 2.915.1
-  releaseVersion: 0.0.117
-  configChecksum: bd4746c56148247a31b1fb185bfbd0fd
+  releaseVersion: 0.0.118
+  configChecksum: 1725dd146962e34f167388afd6e40ecf
   repoURL: https://github.com/dalmia/calibrate-cli
   installationURL: https://github.com/dalmia/calibrate-cli
 persistentEdits:
-  generation_id: 63e7471e-794e-476c-80dd-a59cd1c11716
-  pristine_commit_hash: 31fe8cabb11cb434beab08fda11b7edc65af98e9
-  pristine_tree_hash: 691b375084baf23fa0fb54ae53b4c836da37038f
+  generation_id: 5850fd13-d4ed-4985-b72c-c3cf03d52b5e
+  pristine_commit_hash: d8c6d9d37ee5aa6ef4ec2b668e8c610f054823a8
+  pristine_tree_hash: d03cf385efe5544641963f474099278b25b330b7
 features:
   cli:
     additionalProperties: 0.0.0
@@ -87,8 +87,8 @@ trackedFiles:
     pristine_git_object: f02976e5cd5ff77f5b4fdb4289fa75cfda947abf
   internal/cli/agents/updateevaluatortracevariables.go:
     id: 545fff9a1f3f
-    last_write_checksum: sha1:53edc0f4d3bca3bc31062e78e51962c3762302e4
-    pristine_git_object: 4eefe1e8abbe21fbfaa9ce68719fb5fddeaf9e6b
+    last_write_checksum: sha1:0e07fc8eab9819b012ba47b4123971cd325e6e36
+    pristine_git_object: 50bf35d88e957d88c855cceafce822af6f26029f
   internal/cli/agents/verifyconnection.go:
     id: e7ad03e737de
     last_write_checksum: sha1:e9f805d3960bc751715964986fdd856c555192bb
@@ -303,8 +303,8 @@ trackedFiles:
     pristine_git_object: cf2de46994314496179e64ec9a1da7f9d9ff4a01
   internal/cli/version.go:
     id: 7b0665492f72
-    last_write_checksum: sha1:1877cfcc21c441d5c710829d57aef7877cf00d88
-    pristine_git_object: 03b6c3ec24b582284c7d0d75b54cac5483da61df
+    last_write_checksum: sha1:22f1783dc7c8110a8cca2bec58c18df65b7f6cf3
+    pristine_git_object: a014916af1818db7262003b50f93265d9a9ef942
   internal/cli/whoami.go:
     id: c1787f2298ec
     last_write_checksum: sha1:58afb45d777f297af4a64acf26a57c46e1b556db
@@ -887,8 +887,8 @@ trackedFiles:
     pristine_git_object: afa58559e743cc4ce0607a05aa507dde0d790708
   internal/sdk/models/components/tracevariablesrequest.go:
     id: 63f5c618a975
-    last_write_checksum: sha1:edef1c578cc41463bd9679bfa96516e5f7dd64aa
-    pristine_git_object: 182c67a08425c5cf7d28107c2dcaab371b97e00a
+    last_write_checksum: sha1:dd29dca57f0c34492258427e819ff4f7eb0a808a
+    pristine_git_object: 212f758f656e0c1d610d477933d07732fcfaab2c
   internal/sdk/models/components/tracevariablesresponse.go:
     id: e76c85212b45
     last_write_checksum: sha1:589d271a817cb34fb9dc1a0c516c7481842ca1a4
@@ -1231,8 +1231,8 @@ trackedFiles:
     pristine_git_object: 159a87ec97aba99e4edd132f69652e123434303e
   internal/usage/schema.go:
     id: 0f40f4612437
-    last_write_checksum: sha1:5998bae74874ed5cdcd0bb10d2201351297f456b
-    pristine_git_object: 2b97317f10c84fc09310b88a4be0af9dd58fe070
+    last_write_checksum: sha1:9439bd3d168cd5d1a1b38b36498ce675d148d6a8
+    pristine_git_object: 983efb8afdbfb28916b8b7a4f97748daed48c27a
   scripts/install.ps1:
     id: fee0853709e9
     last_write_checksum: sha1:d8884365d7cfb218aac394e16a7d214a6f56b585

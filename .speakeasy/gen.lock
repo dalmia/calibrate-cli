@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
-id: b47845bb-21b4-493a-b7c1-eb0f4dab7965
+id: 1cfbaa34-8687-473a-a6d2-194e4eb4a571
 management:
   docChecksum: 208a30e53deccec8adcb94c78d56760f
   docVersion: 0.1.0
   speakeasyVersion: 1.788.1
   generationVersion: 2.915.1
-  releaseVersion: 0.0.118
-  configChecksum: 1725dd146962e34f167388afd6e40ecf
+  releaseVersion: 0.0.119
+  configChecksum: 84844c0192825288b6b9f4a162433540
   repoURL: https://github.com/dalmia/calibrate-cli
   installationURL: https://github.com/dalmia/calibrate-cli
 persistentEdits:
-  generation_id: 5850fd13-d4ed-4985-b72c-c3cf03d52b5e
-  pristine_commit_hash: d8c6d9d37ee5aa6ef4ec2b668e8c610f054823a8
-  pristine_tree_hash: d03cf385efe5544641963f474099278b25b330b7
+  generation_id: 6b8a2020-802b-43aa-919c-eb7c481e1c46
+  pristine_commit_hash: 92f9e418c1ee4b15c3f9a7fc4bc8f5d217b09acf
+  pristine_tree_hash: 72f6fa35e0e09985631f23f98122bd3185e587bd
 features:
   cli:
     additionalProperties: 0.0.0
@@ -303,8 +303,8 @@ trackedFiles:
     pristine_git_object: cf2de46994314496179e64ec9a1da7f9d9ff4a01
   internal/cli/version.go:
     id: 7b0665492f72
-    last_write_checksum: sha1:22f1783dc7c8110a8cca2bec58c18df65b7f6cf3
-    pristine_git_object: a014916af1818db7262003b50f93265d9a9ef942
+    last_write_checksum: sha1:c4c92aaebcd4a9aa94c74d0c0acbfd247d627ad1
+    pristine_git_object: b985df5efb919639274830b81503758752ba757c
   internal/cli/whoami.go:
     id: c1787f2298ec
     last_write_checksum: sha1:58afb45d777f297af4a64acf26a57c46e1b556db
@@ -1231,8 +1231,8 @@ trackedFiles:
     pristine_git_object: 159a87ec97aba99e4edd132f69652e123434303e
   internal/usage/schema.go:
     id: 0f40f4612437
-    last_write_checksum: sha1:9439bd3d168cd5d1a1b38b36498ce675d148d6a8
-    pristine_git_object: 983efb8afdbfb28916b8b7a4f97748daed48c27a
+    last_write_checksum: sha1:34f183ce535794e37ddbf5ef0d708fab55c899c0
+    pristine_git_object: 71e3e9cc4fb608463b38b5c3c0d5c1381e6f54bb
   scripts/install.ps1:
     id: fee0853709e9
     last_write_checksum: sha1:d8884365d7cfb218aac394e16a7d214a6f56b585

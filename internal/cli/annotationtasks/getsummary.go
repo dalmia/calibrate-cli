@@ -27,7 +27,7 @@ var getSummaryCmdMeta = []flagutil.FlagMeta{
 	{FlagName: "order", FieldPath: "Order", Kind: flagutil.FlagKindEnum, Optional: true, HasDefault: true, DefaultStr: "desc", EnumValues: []string{"asc", "desc"}, Description: "Sort direction (options: asc, desc)"},
 	{FlagName: "limit", FieldPath: "Limit", Kind: flagutil.FlagKindInt64, Optional: true, HasDefault: true, DefaultInt: 50, Description: "Maximum number of items to return"},
 	{FlagName: "offset", FieldPath: "Offset", Kind: flagutil.FlagKindInt64, Optional: true, HasDefault: true, Description: "Number of items to skip before returning results"},
-	{FlagName: "compact", Shorthand: "c", FieldPath: "Compact", Kind: flagutil.FlagKindBool, Optional: true, HasDefault: true, Description: "Return a compact response that omits heavy detail fields (`rows.payload`, `rows.evaluator_reasoning`, `rows.annotations.reasoning`, `evaluators.versions.system_prompt`, `evaluators.versions.output_config`, `evaluators.versions.variables`, `item_comments`), keeping only the lightweight decision fields. Omit for full detail"},
+	{FlagName: "compact", Shorthand: "c", FieldPath: "Compact", Kind: flagutil.FlagKindBool, Optional: true, HasDefault: true, Description: "Return a compact response that omits heavy detail fields (`rows.payload`, `rows.evaluator_reasoning`, `rows.annotations.reasoning`, `evaluators.versions.system_prompt`, `evaluators.versions.output_config`, `evaluators.versions.variables`, `item_comments`, `cannot_rate_items`), keeping only the lightweight decision fields. Omit for full detail"},
 	{FlagName: "x-api-key", Shorthand: "x", FieldPath: "XAPIKey", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `header:"style=simple,explode=false,name=X-API-Key"`, Description: "string value"},
 }
 

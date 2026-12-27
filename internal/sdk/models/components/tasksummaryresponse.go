@@ -45,9 +45,11 @@ type TaskSummaryResponse struct {
 	// One row per item, evaluator, and version on this page, with the evaluator's value and each annotator's label. `item_added_at` is when the row was added (ISO 8601 UTC). Each label's `answered_at` is when the annotator first gave it in their latest labelling job, and editing does not change it
 	Rows []map[string]any `json:"rows"`
 	// Annotator comments, keyed by item ID
-	ItemComments         optionalnullable.OptionalNullable[map[string]any] `json:"item_comments,omitzero"`
-	Pagination           PaginationMeta                                    `json:"pagination"`
-	AdditionalProperties map[string]any                                    `additionalProperties:"true" json:"-"`
+	ItemComments optionalnullable.OptionalNullable[map[string]any] `json:"item_comments,omitzero"`
+	// Items an annotator marked as ones they cannot rate, keyed by item ID, then annotator ID, with the reason they gave. That annotator's labels on the item are left out of `rows` and of every agreement number
+	CannotRateItems      optionalnullable.OptionalNullable[map[string]map[string]string] `json:"cannot_rate_items,omitzero"`
+	Pagination           PaginationMeta                                                  `json:"pagination"`
+	AdditionalProperties map[string]any                                                  `additionalProperties:"true" json:"-"`
 }
 
 func (t TaskSummaryResponse) MarshalJSON() ([]byte, error) {
@@ -101,6 +103,13 @@ func (t *TaskSummaryResponse) GetItemComments() optionalnullable.OptionalNullabl
 		return nil
 	}
 	return t.ItemComments
+}
+
+func (t *TaskSummaryResponse) GetCannotRateItems() optionalnullable.OptionalNullable[map[string]map[string]string] {
+	if t == nil {
+		return nil
+	}
+	return t.CannotRateItems
 }
 
 func (t *TaskSummaryResponse) GetPagination() PaginationMeta {

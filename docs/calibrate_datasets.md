@@ -40,4 +40,4 @@ calibrate datasets [flags]
 * [calibrate](calibrate.md)	 - Calibrate Public API: Programmatic API for CI/automation
 * [calibrate datasets create](calibrate_datasets_create.md)	 - Create dataset
 * [calibrate datasets get](calibrate_datasets_get.md)	 - Get dataset
-* [calibrate datasets upload-item](calibrate_datasets_upload-item.md)	 - Upload STT dataset item
+* [calibrate datasets upload-item](calibrate_datasets_upload-item.md)	 - Upload dataset item

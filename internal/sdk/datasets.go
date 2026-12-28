@@ -381,9 +381,9 @@ func (s *Datasets) Get(ctx context.Context, request operations.GetDatasetDetailD
 
 }
 
-// UploadItem - Upload STT dataset item
-// Upload one audio clip with its transcript and append it to an STT dataset
-func (s *Datasets) UploadItem(ctx context.Context, request operations.UploadSttItemDatasetsDatasetIDItemsUploadPostRequest, opts ...operations.Option) (*operations.UploadSttItemDatasetsDatasetIDItemsUploadPostResponse, error) {
+// UploadItem - Upload dataset item
+// Add one item to a dataset: a WAV file with its transcript for STT, or only the text for TTS
+func (s *Datasets) UploadItem(ctx context.Context, request operations.UploadItemDatasetsDatasetIDItemsUploadPostRequest, opts ...operations.Option) (*operations.UploadItemDatasetsDatasetIDItemsUploadPostResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionTimeout,
@@ -412,7 +412,7 @@ func (s *Datasets) UploadItem(ctx context.Context, request operations.UploadSttI
 		SDKConfiguration: s.sdkConfiguration,
 		BaseURL:          baseURL,
 		Context:          ctx,
-		OperationID:      "upload_stt_item_datasets__dataset_id__items_upload_post",
+		OperationID:      "upload_item_datasets__dataset_id__items_upload_post",
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
 	bodyReader, reqContentType, err := utils.SerializeRequestBody(ctx, request, false, false, "Body", "multipart", `request:"mediaType=multipart/form-data"`)
@@ -480,7 +480,7 @@ func (s *Datasets) UploadItem(ctx context.Context, request operations.UploadSttI
 		}
 	}
 
-	res := &operations.UploadSttItemDatasetsDatasetIDItemsUploadPostResponse{
+	res := &operations.UploadItemDatasetsDatasetIDItemsUploadPostResponse{
 		HTTPMeta: components.HTTPMetadata{
 			Request:  req,
 			Response: httpRes,

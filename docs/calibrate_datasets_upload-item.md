@@ -1,10 +1,10 @@
 ## calibrate datasets upload-item
 
-Upload STT dataset item
+Upload dataset item
 
 ### Synopsis
 
-Upload one audio clip with its transcript and append it to an STT dataset
+Add one item to a dataset: a WAV file with its transcript for STT, or only the text for TTS
 
 ```
 calibrate datasets upload-item [flags]
@@ -19,10 +19,10 @@ calibrate datasets upload-item [flags]
 ### Options
 
 ```
-  -a, --audio string        WAV file of the spoken audio, at most 25 MB and 10 minutes long [required]
-      --dataset-id string   The STT dataset to add the item to [required]
+  -a, --audio string        WAV file of the spoken audio, at most 25 MB and 10 minutes long. **Required for STT datasets. Must be omitted for TTS datasets**
+      --dataset-id string   The dataset to add the item to [required]
   -h, --help                help for upload-item
-  -t, --text string         Ground-truth transcript of the audio [required]
+  -t, --text string         For STT, the ground-truth transcript of the audio. For TTS, the text to synthesize [required]
   -x, --x-api-key string    string value
 ```
 

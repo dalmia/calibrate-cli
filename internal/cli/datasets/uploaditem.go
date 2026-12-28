@@ -15,24 +15,24 @@ import (
 )
 
 var uploadItemCmdMeta = []flagutil.FlagMeta{
-	{FlagName: "dataset-id", FieldPath: "DatasetID", Kind: flagutil.FlagKindString, Required: true, Description: "The STT dataset to add the item to [required]"},
+	{FlagName: "dataset-id", FieldPath: "DatasetID", Kind: flagutil.FlagKindString, Required: true, Description: "The dataset to add the item to [required]"},
 	{FlagName: "x-api-key", Shorthand: "x", FieldPath: "XAPIKey", Kind: flagutil.FlagKindJSON, Optional: true, Annotations: `header:"style=simple,explode=false,name=X-API-Key"`, Description: "string value"},
-	{FlagName: "audio", Shorthand: "a", FieldPath: "Body.Audio", Kind: flagutil.FlagKindFile, Required: true, Description: "WAV file of the spoken audio, at most 25 MB and 10 minutes long [required]"},
-	{FlagName: "text", Shorthand: "t", FieldPath: "Body.Text", Kind: flagutil.FlagKindString, Required: true, Description: "Ground-truth transcript of the audio [required]"},
+	{FlagName: "audio", Shorthand: "a", FieldPath: "Body.Audio", Kind: flagutil.FlagKindFile, Optional: true, Description: "WAV file of the spoken audio, at most 25 MB and 10 minutes long. **Required for STT datasets. Must be omitted for TTS datasets**"},
+	{FlagName: "text", Shorthand: "t", FieldPath: "Body.Text", Kind: flagutil.FlagKindString, Required: true, Description: "For STT, the ground-truth transcript of the audio. For TTS, the text to synthesize [required]"},
 }
 
 // initUploadItemCmd initializes the upload-item command.
 func initUploadItemCmd(parent *cobra.Command) error {
 	var cmd = &cobra.Command{
 		Use:     "upload-item",
-		Short:   "Upload STT dataset item",
-		Long:    "Upload one audio clip with its transcript and append it to an STT dataset",
+		Short:   "Upload dataset item",
+		Long:    "Add one item to a dataset: a WAV file with its transcript for STT, or only the text for TTS",
 		Example: "  calibrate datasets upload-item --dataset-id f47ac10b-58cc-4372-a567-0e02b2c3d479",
 		RunE:    runUploadItemCmd,
 		Aliases: []string{"ui"},
 	}
 	flagutil.RegisterFlags(cmd, uploadItemCmdMeta)
-	if err := flagutil.ValidateMeta[operations.UploadSttItemDatasetsDatasetIDItemsUploadPostRequest](uploadItemCmdMeta); err != nil {
+	if err := flagutil.ValidateMeta[operations.UploadItemDatasetsDatasetIDItemsUploadPostRequest](uploadItemCmdMeta); err != nil {
 		return fmt.Errorf("invalid metadata for upload-item: %w", err)
 	}
 	parent.AddCommand(cmd)
@@ -49,7 +49,7 @@ func runUploadItemCmd(cmd *cobra.Command, args []string) error {
 			return err
 		}
 	}
-	req, err := flagutil.BuildRequest[operations.UploadSttItemDatasetsDatasetIDItemsUploadPostRequest](cmd, uploadItemCmdMeta, "Body", "")
+	req, err := flagutil.BuildRequest[operations.UploadItemDatasetsDatasetIDItemsUploadPostRequest](cmd, uploadItemCmdMeta, "Body", "")
 	if err != nil {
 		return err
 	}

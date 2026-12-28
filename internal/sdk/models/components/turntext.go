@@ -15,6 +15,8 @@ type TurnText struct {
 	Label optionalnullable.OptionalNullable[string] `json:"label,omitzero"`
 	// Other forms of the same text, such as a translation or a human rewrite, keyed by the name annotators see for each. Shown to annotators only. Requires text in `content`
 	Versions optionalnullable.OptionalNullable[map[string]string] `json:"versions,omitzero"`
+	// File shown to annotators inside this message. For a voice note, put its transcript in `content`. Evaluators cannot run on an item with an image, a video, or a voice note without a transcript
+	File optionalnullable.OptionalNullable[ItemFile] `json:"file,omitzero"`
 }
 
 func (t TurnText) MarshalJSON() ([]byte, error) {
@@ -47,4 +49,11 @@ func (t *TurnText) GetVersions() optionalnullable.OptionalNullable[map[string]st
 		return nil
 	}
 	return t.Versions
+}
+
+func (t *TurnText) GetFile() optionalnullable.OptionalNullable[ItemFile] {
+	if t == nil {
+		return nil
+	}
+	return t.File
 }

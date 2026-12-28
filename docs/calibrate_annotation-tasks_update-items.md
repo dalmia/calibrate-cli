@@ -13,7 +13,7 @@ calibrate annotation-tasks update-items [flags]
 ### Examples
 
 ```
-  calibrate annotation-tasks update-items --task-uuid f47ac10b-58cc-4372-a567-0e02b2c3d479 --updates '[{"uuid":"f47ac10b-58cc-4372-a567-0e02b2c3d479","payload":{"name":"<value>"} }]'
+  calibrate annotation-tasks update-items --task-uuid f47ac10b-58cc-4372-a567-0e02b2c3d479 --updates '[{"uuid":"f47ac10b-58cc-4372-a567-0e02b2c3d479","payload":{"name":"<value>","chat_history":[{"role":"<value>","file":{"data":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ..."} }],"agent_response":{"content":"<value>","file":{"data":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ..."} },"input":"<value>","output":null,"transcript":[{"role":"<value>","file":{"data":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ..."} }]} }]'
 ```
 
 ### Options

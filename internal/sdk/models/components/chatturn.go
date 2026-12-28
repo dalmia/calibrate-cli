@@ -16,8 +16,10 @@ type ChatTurn struct {
 	// Display name for the text in `content`, shown to annotators
 	Label optionalnullable.OptionalNullable[string] `json:"label,omitzero"`
 	// Other forms of the same text, such as a translation or a human rewrite, keyed by the name annotators see for each. Shown to annotators only. Requires text in `content`
-	Versions             optionalnullable.OptionalNullable[map[string]string] `json:"versions,omitzero"`
-	AdditionalProperties map[string]any                                       `additionalProperties:"true" json:"-"`
+	Versions optionalnullable.OptionalNullable[map[string]string] `json:"versions,omitzero"`
+	// File shown to annotators inside this message. For a voice note, put its transcript in `content`. Evaluators cannot run on an item with an image, a video, or a voice note without a transcript
+	File                 optionalnullable.OptionalNullable[ItemFile] `json:"file,omitzero"`
+	AdditionalProperties map[string]any                              `additionalProperties:"true" json:"-"`
 }
 
 func (c ChatTurn) MarshalJSON() ([]byte, error) {
@@ -57,6 +59,13 @@ func (c *ChatTurn) GetVersions() optionalnullable.OptionalNullable[map[string]st
 		return nil
 	}
 	return c.Versions
+}
+
+func (c *ChatTurn) GetFile() optionalnullable.OptionalNullable[ItemFile] {
+	if c == nil {
+		return nil
+	}
+	return c.File
 }
 
 func (c *ChatTurn) GetAdditionalProperties() map[string]any {

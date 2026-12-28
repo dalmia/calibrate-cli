@@ -120,7 +120,7 @@ func runAuthLoginCmd(cmd *cobra.Command, args []string) error {
 
 		fields := []huh.Field{
 			huh.NewInput().
-				Title("Workspace API key. Create one under Workspace settings → API keys.").
+				Title("Workspace API key. Create one under Your workspace → API keys.").
 				Description("--api-key-auth").
 				EchoMode(huh.EchoModePassword).
 				Placeholder(maskSecret(cfg.Security.ApiKeyAuth)).

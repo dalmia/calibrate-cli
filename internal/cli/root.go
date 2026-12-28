@@ -142,7 +142,7 @@ func NewRootCommand() (*cobra.Command, error) {
 			"Use --agent-mode=false to disable.")
 
 	// Global security flags
-	rootCmd.PersistentFlags().String("api-key-auth", "", "Workspace API key. Create one under Workspace settings → API keys.")
+	rootCmd.PersistentFlags().String("api-key-auth", "", "Workspace API key. Create one under Your workspace → API keys.")
 	_ = rootCmd.PersistentFlags().SetAnnotation("api-key-auth", "speakeasy:group", []string{"Authentication"})
 
 	// Annotate persistent flags for grouped help display

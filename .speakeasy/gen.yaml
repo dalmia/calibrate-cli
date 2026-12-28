@@ -32,7 +32,7 @@ generation:
     skipResponseBodyAssertions: false
   repoUrl: https://github.com/dalmia/calibrate-cli
 cli:
-  version: 0.0.123
+  version: 0.0.124
   additionalDependencies: {}
   cliName: calibrate
   distribution:

@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
-id: b3cfd2a0-91ac-4ee1-b850-433a6d381d1f
+id: e4919f63-e64d-4bc0-aaae-fb4b4b363082
 management:
-  docChecksum: 3b1fc06dde66f2139a6aee38e5a75e25
+  docChecksum: 51675997207b5602df1966f54e6c7423
   docVersion: 0.1.0
   speakeasyVersion: 1.788.1
   generationVersion: 2.915.1
-  releaseVersion: 0.0.123
-  configChecksum: 30d20fa2b4980f27e66f0074116b787f
+  releaseVersion: 0.0.124
+  configChecksum: 062c72b2d55c3050910fbdf10f614a39
   repoURL: https://github.com/dalmia/calibrate-cli
   installationURL: https://github.com/dalmia/calibrate-cli
 persistentEdits:
-  generation_id: b336821a-afe8-4448-8f43-367eb0a1f151
-  pristine_commit_hash: 1e21e70dc4c06e37c98a38381c155d4dbbb032f0
-  pristine_tree_hash: f54e2d24289f310890596acb2248e40f2884d85a
+  generation_id: 8fdea40e-176b-4a48-9404-8160761b6bcb
+  pristine_commit_hash: 7f1d5cf06f7f2efcae0674102667d89e4030c098
+  pristine_tree_hash: e386c8ceccc1096bfbb223cdb1876d0f63abb2d1
 features:
   cli:
     additionalProperties: 0.0.0
@@ -303,8 +303,8 @@ trackedFiles:
     pristine_git_object: cf2de46994314496179e64ec9a1da7f9d9ff4a01
   internal/cli/version.go:
     id: 7b0665492f72
-    last_write_checksum: sha1:6d97127a78dbd7bbbb986a2c75ecd8a15fc6794c
-    pristine_git_object: 0620b93f57e740429e4d5455ef19522468df8d6f
+    last_write_checksum: sha1:88255aa51d3ebfbab0b79e4e494bc1f9d7691ad2
+    pristine_git_object: 0213f995c3d8fc3c8d26790d27dd8042f676ce93
   internal/cli/whoami.go:
     id: c1787f2298ec
     last_write_checksum: sha1:58afb45d777f297af4a64acf26a57c46e1b556db
@@ -467,8 +467,12 @@ trackedFiles:
     pristine_git_object: d2d9ec6c6dc840e539e2bf2d54751c2ed36d426d
   internal/sdk/models/components/annotationtaskresponse.go:
     id: 1f5816190adf
-    last_write_checksum: sha1:2b346d73586d223c14a2f4b604356271112e4c66
-    pristine_git_object: 35d2ac43f6973aeb266937d349029de1a2292a17
+    last_write_checksum: sha1:687a15212cb4ce169730574f8a194fa9c3d8754a
+    pristine_git_object: c9e8668d7ae4186f247762858c96935ca1566b7d
+  internal/sdk/models/components/annotationtasksettings.go:
+    id: e31e16e9fbb4
+    last_write_checksum: sha1:b1b22683b2ae075a09f26f37a4f4bc2c5498c803
+    pristine_git_object: b14ded18a18c5277bb85afe836d87256cecad17e
   internal/sdk/models/components/annotatorcreate.go:
     id: 577c1f8db512
     last_write_checksum: sha1:db72a186439b2cd496e5e77b108ae26e0b6cdc17
@@ -1235,8 +1239,8 @@ trackedFiles:
     pristine_git_object: 159a87ec97aba99e4edd132f69652e123434303e
   internal/usage/schema.go:
     id: 0f40f4612437
-    last_write_checksum: sha1:e06acaf06144188d72dbdacb7bdba069db01226c
-    pristine_git_object: 56dcf5c0bd89a3cac3a4bcda06e8d7c5443ad210
+    last_write_checksum: sha1:74de7fe3738cbac2ef5b4dcca45afe88c15efc37
+    pristine_git_object: d05c276c5806038f45aa3eb301fd0de15c263a11
   scripts/install.ps1:
     id: fee0853709e9
     last_write_checksum: sha1:d8884365d7cfb218aac394e16a7d214a6f56b585
@@ -1629,7 +1633,7 @@ examples:
           task_uuid: "f47ac10b-58cc-4372-a567-0e02b2c3d479"
       responses:
         "200":
-          application/json: {"uuid": "f47ac10b-58cc-4372-a567-0e02b2c3d479", "name": "<value>", "type": "tts", "created_at": "1710876801234", "updated_at": "1735624058396", "has_agreement": false}
+          application/json: {"uuid": "f47ac10b-58cc-4372-a567-0e02b2c3d479", "name": "<value>", "type": "tts", "settings": {"welcome_heading": "<value>", "welcome_description": "<value>", "show_example_image": null}, "created_at": "1716858445082", "updated_at": "1735611518443", "has_agreement": false}
         "422":
           application/json: {}
   set_task_evaluators_annotation_tasks__task_uuid__evaluators_put:

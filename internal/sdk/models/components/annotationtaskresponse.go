@@ -50,6 +50,7 @@ type AnnotationTaskResponse struct {
 	Type AnnotationTaskResponseType `json:"type"`
 	// The task's description
 	Description optionalnullable.OptionalNullable[string] `json:"description,omitzero"`
+	Settings    AnnotationTaskSettings                    `json:"settings"`
 	// When the task was created (ISO 8601 UTC)
 	CreatedAt string `json:"created_at"`
 	// When the task was last updated (ISO 8601 UTC)
@@ -103,6 +104,13 @@ func (a *AnnotationTaskResponse) GetDescription() optionalnullable.OptionalNulla
 		return nil
 	}
 	return a.Description
+}
+
+func (a *AnnotationTaskResponse) GetSettings() AnnotationTaskSettings {
+	if a == nil {
+		return AnnotationTaskSettings{}
+	}
+	return a.Settings
 }
 
 func (a *AnnotationTaskResponse) GetCreatedAt() string {
